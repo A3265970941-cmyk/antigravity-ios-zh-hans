@@ -1,0 +1,16 @@
+# Do not commit proprietary app packages or signing assets
+*.ipa
+*.app/
+*.mobileprovision
+*.p12
+*.cer
+*.pem
+*.dylib
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
