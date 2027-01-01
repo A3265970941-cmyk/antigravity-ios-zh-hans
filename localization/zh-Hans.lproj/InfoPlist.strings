@@ -1,0 +1,8 @@
+/* Auto-generated UTF-8 Apple .strings file for GitHub review & PRs */
+
+"NSCameraUsageDescription" = "允许 Antigravity 使用您的相机拍摄用于提示词的照片，并扫描远程控制二维码。";
+"NSFaceIDUsageDescription" = "允许 Antigravity 使用面容 ID 保护对已连接电脑的访问。";
+"NSLocalNetworkUsageDescription" = "允许 Antigravity 直接连接局域网内的电脑以使用远程控制。";
+"NSMicrophoneUsageDescription" = "允许 Antigravity 使用您的麦克风进行语音听写提示词。";
+"NSPhotoLibraryAddUsageDescription" = "允许 Antigravity 将生成和附加的图片保存到您的照片图库。";
+"NSPhotoLibraryUsageDescription" = "允许 Antigravity 访问您的照片图库以在提示词中附加图片。";
