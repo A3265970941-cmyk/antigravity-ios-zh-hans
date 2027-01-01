@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity iOS 简体中文汉化与体验优化 | Simplified Chinese Localization</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ff;
+      --muted: #9aa4bf;
+      --accent: #4f8cff;
+      --accent-2: #34d399;
+      --accent-3: #f59e0b;
+      --radius: 16px;
+      --maxw: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(79, 140, 255, 0.22), transparent 65%),
+        radial-gradient(600px 360px at 85% 20%, rgba(52, 211, 153, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 16px; letter-spacing: -0.01em;
+    }
+    .logo-dot {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #4f8cff, #34d399 60%, #f59e0b);
+      display: inline-block;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero {
+      padding: 76px 0 48px; text-align: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(79, 140, 255, 0.14);
+      border: 1px solid rgba(79, 140, 255, 0.32);
+      color: #a8c7ff; font-size: 13px; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15; letter-spacing: -0.025em;
+      max-width: 820px; margin: 0 auto 18px;
+    }
+    .subtitle {
+      color: var(--muted); font-size: clamp(15px, 2vw, 18px);
+      max-width: 720px; margin: 0 auto 32px;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      transition: 0.18s ease; text-decoration: none !important;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.28); }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 16px; text-align: center;
+    }
+    .stat-num {
+      font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff, #a8c7ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    section { padding: 44px 0; }
+    h2 {
+      font-size: 26px; letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .sec-desc { color: var(--muted); margin-bottom: 24px; max-width: 720px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 14.5px; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .tag-blue { background: rgba(79,140,255,0.16); color: #93b8ff; }
+    .tag-green { background: rgba(52,211,153,0.16); color: #6ee7b7; }
+    .tag-amber { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); font-size: 14px;
+    }
+    th, td {
+      text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text); }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; color: var(--accent); font-size: 18px; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 14.5px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px; color: var(--muted); font-size: 13.5px;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 820px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Antigravity iOS zh-Hans</span>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button">Switch to English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill" data-zh="Google Antigravity iOS 1.1 (1110.4) 社区本地化" data-en="Community Localization for Google Antigravity iOS 1.1 (1110.4)">Google Antigravity iOS 1.1 (1110.4) 社区本地化</div>
+      <h1 data-zh="全量原生简体中文汉化与无副作用流畅度优化" data-en="Full Native Simplified Chinese Localization &amp; Zero-Regression Optimizations">全量原生简体中文汉化与无副作用流畅度优化</h1>
+      <p class="subtitle"
+         data-zh="补齐 1,111 条原生 SwiftUI / Foundation 界面文案与 6 项 iOS 系统权限提示，结合 ProMotion 120Hz 高刷配置与二进制 Plist 词库，保持核心运行时完整性与零崩溃稳定性。"
+         data-en="Complete 1,111 native SwiftUI / Foundation UI strings and 6 iOS permission prompts, paired with 120Hz ProMotion configuration and binary plist strings while preserving core runtime integrity.">
+        补齐 1,111 条原生 SwiftUI / Foundation 界面文案与 6 项 iOS 系统权限提示，结合 ProMotion 120Hz 高刷配置与二进制 Plist 词库，保持核心运行时完整性与零崩溃稳定性。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#improvements" data-zh="查看改进详情" data-en="Explore Improvements">查看改进详情</a>
+        <a class="btn btn-secondary" href="../README.md" data-zh="阅读中文文档" data-en="Read Chinese README">阅读中文文档</a>
+        <a class="btn btn-secondary" href="../README_EN.md" data-zh="Read English README" data-en="Read English README">Read English README</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">1,111</div>
+          <div class="stat-label" data-zh="原生界面汉化词条" data-en="Localized UI Strings">原生界面汉化词条</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6</div>
+          <div class="stat-label" data-zh="iOS 系统权限弹窗" data-en="iOS Permission Prompts">iOS 系统权限弹窗</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">120Hz</div>
+          <div class="stat-label" data-zh="ProMotion 高刷支持" data-en="ProMotion Frame Rate">ProMotion 高刷支持</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label" data-zh="占位符与 ICU 校验错误" data-en="Placeholder / ICU Errors">占位符与 ICU 校验错误</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPROVEMENTS -->
+    <section id="improvements">
+      <h2 data-zh="核心改进内容" data-en="What Was Improved">核心改进内容</h2>
+      <p class="sec-desc"
+         data-zh="每一项修改都以“原生兼容、可审计、零崩溃”为前提，避免粗暴替换带来的排版错位或运行异常。"
+         data-en="Every improvement is engineered for native compatibility, auditability, and zero regressions.">
+        每一项修改都以“原生兼容、可审计、零崩溃”为前提，避免粗暴替换带来的排版错位或运行异常。
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-blue" data-zh="原生本地化" data-en="Native L10n">原生本地化</span>
+          <h3 data-zh="全模块简体中文覆盖" data-en="End-to-End UI Coverage">全模块简体中文覆盖</h3>
+          <p data-zh="完整覆盖登录、对话流、代理审批、远程控制、云端环境、环境变量与网络密钥、GitHub 仓库/分支、插件技能、实时浏览器、语音听写及无障碍公式朗读。"
+             data-en="Covers sign-in, conversations, agent approvals, Remote Control, cloud workspaces, env vars &amp; Network Secrets, GitHub repos/branches, plugins, Live Browser, voice dictation, and math accessibility.">
+            完整覆盖登录、对话流、代理审批、远程控制、云端环境、环境变量与网络密钥、GitHub 仓库/分支、插件技能、实时浏览器、语音听写及无障碍公式朗读。
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green" data-zh="流畅度优化" data-en="Smoothness">流畅度优化</span>
+          <h3 data-zh="120Hz ProMotion + 二进制词库" data-en="120Hz ProMotion &amp; Binary Plist">120Hz ProMotion + 二进制词库</h3>
+          <p data-zh="通过原生 Info.plist 键 CADisableMinimumFrameDurationOnPhone 启用 120Hz 高刷渲染，并提供 Apple 二进制 plist 格式词库以加快加载速度。"
+             data-en="Unlocks 120Hz ProMotion animations via CADisableMinimumFrameDurationOnPhone and provides compiled binary plist .strings for faster load times.">
+            通过原生 Info.plist 键 CADisableMinimumFrameDurationOnPhone 启用 120Hz 高刷渲染，并提供 Apple 二进制 plist 格式词库以加快加载速度。
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber" data-zh="稳定性原则" data-en="Stability First">稳定性原则</span>
+          <h3 data-zh="严格校验与内核完整性保护" data-en="Strict Validation &amp; Integrity">严格校验与内核完整性保护</h3>
+          <p data-zh="全部 %@、%lld、位置参数与 ICU 复数规则均通过自动化校验；保持 jetski_core_bundle.qbc 与 AGYCoreBundleSHA256 哈希一致，杜绝校验失败。"
+             data-en="All format specifiers and ICU plural rules pass automated parity checks; jetski_core_bundle.qbc stays untouched to preserve AGYCoreBundleSHA256 verification.">
+            全部 %@、%lld、位置参数与 ICU 复数规则均通过自动化校验；保持 jetski_core_bundle.qbc 与 AGYCoreBundleSHA256 哈希一致，杜绝校验失败。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section>
+      <h2 data-zh="原版与优化后对比" data-en="Before vs. After Summary">原版与优化后对比</h2>
+      <p class="sec-desc"
+         data-zh="直观对比语言支持、权限提示、渲染帧率与词库结构的变化。"
+         data-en="A clear breakdown of localization, frame pacing, and packaging improvements.">
+        直观对比语言支持、权限提示、渲染帧率与词库结构的变化。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th data-zh="对比项" data-en="Category">对比项</th>
+            <th data-zh="原版 1.1 (1110.4)" data-en="Original 1.1 (1110.4)">原版 1.1 (1110.4)</th>
+            <th data-zh="本项目改进" data-en="This Project">本项目改进</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-zh="主程序界面语言" data-en="Main App UI Language">主程序界面语言</td>
+            <td data-zh="无 Localizable.strings（仅英文）" data-en="No Localizable.strings (English only)">无 Localizable.strings（仅英文）</td>
+            <td data-zh="1,111 条完整简体中文（zh-Hans + zh_CN）" data-en="1,111 Simplified Chinese strings (zh-Hans + zh_CN)">1,111 条完整简体中文（zh-Hans + zh_CN）</td>
+          </tr>
+          <tr>
+            <td data-zh="系统权限弹窗" data-en="System Permission Prompts">系统权限弹窗</td>
+            <td data-zh="6 项英文 Info.plist 说明" data-en="6 English Info.plist descriptions">6 项英文 Info.plist 说明</td>
+            <td data-zh="6 项完整中文 InfoPlist.strings" data-en="6 localized Chinese InfoPlist.strings">6 项完整中文 InfoPlist.strings</td>
+          </tr>
+          <tr>
+            <td data-zh="高刷帧率配置" data-en="ProMotion 120Hz Flag">高刷帧率配置</td>
+            <td data-zh="未声明 ProMotion 解除限帧键" data-en="Not declared in Info.plist">未声明 ProMotion 解除限帧键</td>
+            <td data-zh="配置 CADisableMinimumFrameDurationOnPhone = true" data-en="CADisableMinimumFrameDurationOnPhone = true">配置 CADisableMinimumFrameDurationOnPhone = true</td>
+          </tr>
+          <tr>
+            <td data-zh="词库分发格式" data-en="Strings Format">词库分发格式</td>
+            <td data-zh="仅含 Google SDK 零散中文" data-en="Google SDK strings only">仅含 Google SDK 零散中文</td>
+            <td data-zh="UTF-8 审阅版 + 二进制 plist 版 + JSON 词库" data-en="UTF-8 text + Binary plist + JSON dictionary">UTF-8 审阅版 + 二进制 plist 版 + JSON 词库</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h2 data-zh="常见问题" data-en="FAQ">常见问题</h2>
+      <details>
+        <summary data-zh="本仓库是否提供 IPA 安装包下载？" data-en="Does this repository distribute IPA binaries?">本仓库是否提供 IPA 安装包下载？</summary>
+        <p data-zh="不提供。出于版权尊重与开源规范，本仓库仅公开社区编写的简体中文翻译词库、文档说明与展示网页，不包含任何专有二进制文件。"
+           data-en="No. To respect copyright and open-source norms, this repository contains only localization strings, documentation, and web assets—never proprietary binaries.">
+          不提供。出于版权尊重与开源规范，本仓库仅公开社区编写的简体中文翻译词库、文档说明与展示网页，不包含任何专有二进制文件。
+        </p>
+      </details>
+      <details>
+        <summary data-zh="为什么不修改 jetski_core_bundle.qbc 里的少量英文？" data-en="Why are a few strings inside jetski_core_bundle.qbc kept untouched?">为什么不修改 jetski_core_bundle.qbc 里的少量英文？</summary>
+        <p data-zh="jetski_core_bundle.qbc 是编译后的 QuickJS 字节码核心，且受 Info.plist 中的 AGYCoreBundleSHA256 哈希校验保护。强行原地改字节码极易导致偏移错位或校验失败，保持其原样才能确保应用零崩溃。"
+           data-en="jetski_core_bundle.qbc is compiled QuickJS bytecode verified by AGYCoreBundleSHA256 in Info.plist. Leaving it untouched ensures integrity checks pass with zero runtime crashes.">
+          jetski_core_bundle.qbc 是编译后的 QuickJS 字节码核心，且受 Info.plist 中的 AGYCoreBundleSHA256 哈希校验保护。强行原地改字节码极易导致偏移错位或校验失败，保持其原样才能确保应用零崩溃。
+        </p>
+      </details>
+      <details>
+        <summary data-zh="自签环境遇到 code=14 账号详情无法加载是怎么回事？" data-en="Why can self-signed builds hit code=14 after Google Sign-In?">自签环境遇到 code=14 账号详情无法加载是怎么回事？</summary>
+        <p data-zh="Google 官方包声明了专属 Team ID 的 Keychain Access Group（com.google.common.SSO）与 App Group（group.com.google.common）。非官方证书缺少这些权限会导致登录回调读写钥匙串被系统拒绝（-34018），进而触发 code=14。这是签名权限差异所致，与汉化资源无关。"
+           data-en="Official App Store builds declare Google-owned Keychain Access Groups (com.google.common.SSO) and App Groups (group.com.google.common). Non-Google signing profiles lack these entitlements, causing Keychain access to fail (-34018) and surfacing as code=14. It is unrelated to localization.">
+          Google 官方包声明了专属 Team ID 的 Keychain Access Group（com.google.common.SSO）与 App Group（group.com.google.common）。非官方证书缺少这些权限会导致登录回调读写钥匙串被系统拒绝（-34018），进而触发 code=14。这是签名权限差异所致，与汉化资源无关。
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p data-zh="免责声明：Google 与 Antigravity 商标及原始软件版权归 Google LLC 所有。本项目为独立社区本地化资源，基于 MIT 协议开源。"
+         data-en="Disclaimer: Google and Antigravity trademarks and software copyrights belong to Google LLC. This independent community localization pack is released under the MIT License.">
+        免责声明：Google 与 Antigravity 商标及原始软件版权归 Google LLC 所有。本项目为独立社区本地化资源，基于 MIT 协议开源。
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let lang = "zh";
+      const btn = document.getElementById("langToggle");
+      function applyLang() {
+        document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+        btn.textContent = lang === "zh" ? "Switch to English" : "切换为简体中文";
+        document.querySelectorAll("[data-zh][data-en]").forEach(function (el) {
+          el.textContent = el.getAttribute(lang === "zh" ? "data-zh" : "data-en");
+        });
+      }
+      btn.addEventListener("click", function () {
+        lang = lang === "zh" ? "en" : "zh";
+        applyLang();
+      });
+    })();
+  </script>
+</body>
+</html>
